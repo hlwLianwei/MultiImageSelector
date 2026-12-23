@@ -1,7 +1,6 @@
-# JitPack build config: this project uses the legacy Gradle 2.10 / AGP 2.1.0 toolchain.
-# JitPack's auto-injected android-maven plugin (2.x) requires Gradle 3+ and fails on
-# Gradle 2.x, so we provide an explicit install command using the plugin version
-# declared in buildscript (android-maven-gradle-plugin 1.5, Gradle 2.x compatible).
+# JitPack build config
+# Toolchain: Gradle 4.1 + AGP 3.0.1 + android-maven-gradle-plugin 2.1 (Gradle 3+/4.x compatible).
+# Requires JDK 8 (AGP 3.0.x does not run on JDK 9+).
 jdk:
   - openjdk8
 install:
