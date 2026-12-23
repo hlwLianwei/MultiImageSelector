@@ -4,4 +4,4 @@
 jdk:
   - openjdk8
 install:
-  - ./gradlew clean :multi-image-selector:publishToMavenLocal --no-daemon
+  - ./gradlew clean :multi-image-selector:install --no-daemon
