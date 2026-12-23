@@ -398,14 +398,26 @@ public class MultiImageSelectorFragment extends Fragment {
                 MediaStore.Images.Media.SIZE,
                 MediaStore.Images.Media._ID };
 
+        // Supported image mime types: jpeg/png plus HEIF/HEIC (incl. live-photo sequence variants)
+        // Fix: previous selection "SIZE>0 AND mime=? OR mime=?" had an AND/OR precedence bug
+        // and excluded HEIF images taken by newer phones (e.g. HarmonyOS default camera format).
+        private final String[] ACCEPTED_MIME_TYPES = new String[]{
+                "image/jpeg", "image/png",
+                "image/heif", "image/heic",
+                "image/heif-sequence", "image/heic-sequence"};
+
         @Override
         public Loader<Cursor> onCreateLoader(int id, Bundle args) {
             CursorLoader cursorLoader = null;
             if(id == LOADER_ALL) {
+                StringBuilder mimeSelection = new StringBuilder(IMAGE_PROJECTION[4] + ">0 AND ");
+                for (int i = 0; i < ACCEPTED_MIME_TYPES.length; i++) {
+                    if (i > 0) { mimeSelection.append(" OR "); }
+                    mimeSelection.append(IMAGE_PROJECTION[3]).append("=?");
+                }
                 cursorLoader = new CursorLoader(getActivity(),
                         MediaStore.Images.Media.EXTERNAL_CONTENT_URI, IMAGE_PROJECTION,
-                        IMAGE_PROJECTION[4]+">0 AND "+IMAGE_PROJECTION[3]+"=? OR "+IMAGE_PROJECTION[3]+"=? ",
-                        new String[]{"image/jpeg", "image/png"}, IMAGE_PROJECTION[2] + " DESC");
+                        mimeSelection.toString(), ACCEPTED_MIME_TYPES, IMAGE_PROJECTION[2] + " DESC");
             }else if(id == LOADER_CATEGORY){
                 cursorLoader = new CursorLoader(getActivity(),
                         MediaStore.Images.Media.EXTERNAL_CONTENT_URI, IMAGE_PROJECTION,

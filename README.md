@@ -1,6 +1,12 @@
 # MultiImageSelector
 Image selector for Android device. Support single choice and multi-choice.
 
+> **Fork notice**: Forked from [lovetuzitong/MultiImageSelector](https://github.com/lovetuzitong/MultiImageSelector) (v1.2, MIT).
+> Changes in this fork:
+> - MediaStore query now accepts HEIF/HEIC images (`image/heif`, `image/heic`, `image/heif-sequence`, `image/heic-sequence`) in addition to JPEG/PNG — fixes empty gallery on phones whose camera defaults to HEIF (e.g. HarmonyOS 7.0+ devices).
+> - Fixed AND/OR precedence bug in the original selection (`SIZE>0 AND mime=? OR mime=?` allowed PNGs to bypass the size filter).
+> - Upstream dependency coordinates unchanged; consumed via JitPack as `com.github.hlwLianwei:MultiImageSelector:<tag>`.
+
 [![](https://jitpack.io/v/lovetuzitong/MultiImageSelector.svg)](https://jitpack.io/#lovetuzitong/MultiImageSelector)
 
 [中文文档](README_zh.md)
